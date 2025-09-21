@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Booking Confirmation</h1>
+    </header>
+    <div class="container">
+        <p>Your payment has been successfully processed! Here are your booking details:</p>
+        <ul>
+            <li><strong>Cardholder Name:</strong> <span id="cardholder-name"></span></li>
+            <li><strong>Card Number:</strong> <span id="card-number"></span></li>
+            <li><strong>Expiry Date:</strong> <span id="expiry-date"></span></li>
+        </ul>
+        <a href="index.html"><button>Back to Home</button></a>
+    </div>
+    <footer>
+        <p>&copy; 2025 Bus Reservation System</p>
+    </footer>
+    <script>
+        // Retrieve query parameters from the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('cardholder-name').textContent = urlParams.get('cardholder-name');
+        document.getElementById('card-number').textContent = urlParams.get('card-number');
+        document.getElementById('expiry-date').textContent = urlParams.get('expiry');
+        
+    </script>
+        <script src="js/script.js"></script>
+</body>
+</html>

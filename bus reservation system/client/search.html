@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Hope On Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1>Hope On Hub</h1>
+        </div>
+    </nav>
+
+    <section class="search-results">
+        <h2>Available Buses</h2>
+        <p id="route"></p>
+
+        <div id="busList"></div>
+    </section>
+
+    <script>
+        const form = document.getElementById('search-form');
+        const resultsDiv = document.getElementById('bus-results');
+      
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          resultsDiv.innerHTML = ""; // Clear old results
+      
+          const source = document.getElementById('source').value;
+          const destination = document.getElementById('destination').value;
+          const date = document.getElementById('date').value;
+      
+          try {
+            const response = await fetch(`http://localhost:5000/api/buses?source=${source}&destination=${destination}&date=${date}`);
+            const buses = await response.json();
+      
+            if (buses.length === 0) {
+              resultsDiv.innerHTML = "<p>No buses found.</p>";
+              return;
+            }
+      
+            buses.forEach(bus => {
+              const busCard = document.createElement('div');
+              busCard.classList.add('bus-card');
+              busCard.innerHTML = `
+                <h3>${bus.bus_name}</h3>
+                <p><strong>From:</strong> ${bus.source}</p>
+                <p><strong>To:</strong> ${bus.destination}</p>
+                <p><strong>Date:</strong> ${bus.date}</p>
+                <p><strong>Time:</strong> ${bus.time}</p>
+                <p><strong>Seats Available:</strong> ${bus.available_seats}</p>
+                <a href="seats.html?bus_id=${bus.id}" class="book-btn">Select Seats</a>
+              `;
+              resultsDiv.appendChild(busCard);
+            });
+      
+          } catch (err) {
+            console.error("Error fetching buses:", err);
+            resultsDiv.innerHTML = "<p>Error loading buses. Try again later.</p>";
+          }
+        });
+      </script>
+      
+</body>
+</html>
